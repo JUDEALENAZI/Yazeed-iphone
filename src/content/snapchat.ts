@@ -1,0 +1,1 @@
+import type {Chat} from './whatsapp'; export const snapchat:Chat[]=[{name:'رونالدو',messages:[{kind:'video',media:'/assets/videos/ronaldo-snap.mp4'}]},{name:'Messi',messages:[{kind:'video',media:'/assets/videos/messi-snap.mp4',out:true}]},{name:'Rayyan',messages:[]}];

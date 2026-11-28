@@ -1,0 +1,10 @@
+import http from 'node:http';
+import {readFile,writeFile,mkdtemp,cp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {build} from 'vite';
+import {createServer} from 'vite';
+const port=5174;
+const vite=await createServer({server:{host:'127.0.0.1',port,strictPort:true},plugins:[{name:'private-publish',configureServer(server){server.middlewares.use('/__publish',async(req,res)=>{if(req.method!=='POST'||req.headers.origin!==`http://localhost:${port}`&&req.headers.origin!==`http://127.0.0.1:${port}`){res.statusCode=403;return res.end('Open the local editor first.')}let dir;try{let chunks=[],size=0;for await(const c of req){size+=c.length;if(size>500*1024*1024)throw Error('Export exceeds 500 MB');chunks.push(c)}const content=JSON.parse(Buffer.concat(chunks).toString());if(!content.config||!Array.isArray(content.whatsapp))throw Error('Invalid content');dir=await mkdtemp(join(tmpdir(),'yazeed-publish-'));await build({base:'./',build:{outDir:dir,emptyOutDir:true}});await writeFile(join(dir,'content.json'),JSON.stringify(content));await rm(join(dir,'private-editor'),{recursive:true,force:true});const {default: JSZip}=await import('jszip');const zip=new JSZip();const {readdir}=await import('node:fs/promises');async function add(path,prefix=''){for(const e of await readdir(path,{withFileTypes:true})){const name=prefix+e.name;if(e.isDirectory())await add(join(path,e.name),name+'/');else zip.file(name,await readFile(join(path,e.name)))}}await add(dir);const bytes=await zip.generateAsync({type:'nodebuffer'});res.setHeader('Content-Type','application/zip');res.end(bytes)}catch(e){res.statusCode=500;res.end(String(e.message))}finally{if(dir)await rm(dir,{recursive:true,force:true})}});
+}}]});
+await vite.listen();vite.printUrls();

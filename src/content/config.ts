@@ -1,0 +1,1 @@
+export const config={passcode:'7777',wrong:'حتى الرقم السري نسيته؟ 😂',carrier:'STC',battery:77,wallpaper:'/assets/photos/wallpaper.jpg',notifications:['Instagram · إشعار جديد','WhatsApp · رسالة جديدة','WhatsApp · رسالة جديدة','Phone · مكالمة فائتة'],price:32,quantity:7,debt:null as number|null};

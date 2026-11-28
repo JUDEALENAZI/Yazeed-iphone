@@ -1,0 +1,1 @@
+export const contacts=['ابوي','امي','ديلو','مهند','الاسطورة رونالدو']; export const calls=[...Array.from({length:7},(_,i)=>({name:contacts[4],date:`Nov ${26-i}, 2026`,detail:'Outgoing · 0:00'})),...contacts.slice(0,2).map(name=>({name,date:'Nov 26, 2026',detail:'Missed'}))];
